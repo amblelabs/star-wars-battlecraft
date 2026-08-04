@@ -12,7 +12,7 @@ on:
       - gradlew
       - gradlew.bat
       - versioning.gradle
-      - .github/workflows/*
+      - .github/workflows/publish-devbuilds.yml
 
 jobs:
   build:
@@ -35,8 +35,27 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
+      - name: Restore DataGen cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: src/main/generated
+          key: datagen-${{ github.run_id }}
+          restore-keys:
+            datagen-
+
+      - name: Run DataGen
+        run: ./gradlew --configuration-cache runDatagen
+
+      - name: Save DataGen cache
+        id: cache-save
+        uses: actions/cache/save@v4
+        with:
+          path: src/main/generated
+          key: ${{ steps.cache-restore.outputs.cache-primary-key }}
+
       - name: Build
-        run: ./gradlew :fabric:build
+        run: ./gradlew --configuration-cache build
 
       - name: Publish artifacts
         uses: drtheodor/discord-webhook-upload-action@v0.4
@@ -50,11 +69,8 @@ jobs:
             ${commits}
 
           file: |
-            fabric/build/libs/*.jar
-            !fabric/build/libs/*-sources.jar
-            forge/build/libs/*.jar
-            !forge/build/libs/*-sources.jar
-
+            build/libs/*.jar
+            !build/libs/*-sources.jar
       - name: Send failure notice
         if: failure()
         uses: drtheodor/discord-webhook-upload-action@v0.4
@@ -64,4 +80,5 @@ jobs:
           avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8038rnR1__2ATtyQ3VETpP6is_wrF4bdYpjdu86aRDXAqe-1Z9m8OeQ&s=10'
 
           message: |
-            <:al_error:1513885241339678852> New **Star Wars: Battlecraft** dev build [**`#${{ github.run_number }}`**](<https://github.com/amblelabs/star-wars-battlecraft/actions/runs/${{ github.run_id }}>) **failed** to build! <a:al_explosion:1467652202356150272>
+            <:new1:1253371736510959636><:new2:1253371805734015006> New **Star Wars: Battlecraft** dev build [**`#${{ github.run_number }}`**](<https://github.com/amblelabs/star-wars-battlecraft/actions/runs/${{ github.run_id }}>):
+            ${commits}
