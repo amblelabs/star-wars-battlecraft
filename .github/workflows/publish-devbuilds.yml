@@ -4,9 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - common/**
-      - fabric/**
-      #        - forge/**
+      - src/**
       - build.gradle
       - gradle.properties
       - settings.gradle
