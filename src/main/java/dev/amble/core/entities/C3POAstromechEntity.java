@@ -1,7 +1,11 @@
 package dev.amble.core.entities;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -16,7 +20,7 @@ public class C3POAstromechEntity extends AbstractAstromechEntity implements GeoA
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public C3POAstromechEntity(EntityType<? extends Mob> entityType, Level level) {
+    public C3POAstromechEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
 
@@ -44,5 +48,9 @@ public class C3POAstromechEntity extends AbstractAstromechEntity implements GeoA
     @Override
     public double getTick(Object object) {
         return this.age;
+    }
+
+    public static AttributeSupplier.Builder createMobAttributes() {
+        return LivingEntity.createLivingAttributes().add(Attributes.MOVEMENT_SPEED, 0.1d).add(Attributes.FOLLOW_RANGE, 16.0F);
     }
 }
