@@ -44,8 +44,8 @@ jobs:
         uses: drtheodor/discord-webhook-upload-action@v0.4
         with:
           url: ${{ secrets.DEV_BUILDS }}
-          username: Placeholder
-          avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg/960px-January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251231090013'
+          username: Glup Shitto
+          avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8038rnR1__2ATtyQ3VETpP6is_wrF4bdYpjdu86aRDXAqe-1Z9m8OeQ&s=10'
 
           message: |
             <:new1:1253371736510959636><:new2:1253371805734015006> New **Star Wars: Battlecraft** dev build [**`#${{ github.run_number }}`**](<https://github.com/amblelabs/star-wars-battlecraft/actions/runs/${{ github.run_id }}>):
@@ -62,8 +62,8 @@ jobs:
         uses: drtheodor/discord-webhook-upload-action@v0.4
         with:
           url: ${{ secrets.DEV_BUILDS }}
-          username: Placeholder
-          avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg/960px-January_2025_Official_Presidential_Portrait_of_Donald_J._Trump.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251231090013'
+          username: Glup Shitto
+          avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT8038rnR1__2ATtyQ3VETpP6is_wrF4bdYpjdu86aRDXAqe-1Z9m8OeQ&s=10'
 
           message: |
             <:al_error:1513885241339678852> New **Star Wars: Battlecraft** dev build [**`#${{ github.run_number }}`**](<https://github.com/amblelabs/star-wars-battlecraft/actions/runs/${{ github.run_id }}>) **failed** to build! <a:al_explosion:1467652202356150272>
