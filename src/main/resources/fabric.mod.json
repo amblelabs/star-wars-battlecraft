@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "battlecraft",
+	"version": "${version}",
+	"name": "Battlecraft",
+	"description": "Adds (currently) astromechs to your Minecraft world!",
+	"authors": [
+		"Loqor",
+		"Wazzaki_Wanzz",
+		"classic_account"
+	],
+	"contact": {
+		"homepage": "https://amblelabs.dev/",
+		"sources": "https://github.com/amblelabs/star-wars-battlecraft"
+	},
+	"license": "LGPL-3.0",
+	"icon": "assets/battlecraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.amble.Battlecraft"
+		],
+		"client": [
+			"dev.amble.client.BattlecraftClient"
+		],
+		"fabric-datagen": [
+			"dev.amble.datagen.BattlecraftDataGenerator"
+		]
+	},
+	"mixins": [
+		"battlecraft.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"geckolib": ">=4.7.2"
+	}
+}
