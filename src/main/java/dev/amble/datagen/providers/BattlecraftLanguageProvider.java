@@ -14,9 +14,6 @@ public class BattlecraftLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
-        translationBuilder.add(BattlecraftEntityTypes.R2D2_ASTROMECH_ENTITY_TYPE, "R2D2");
-        translationBuilder.add(BattlecraftEntityTypes.C3PO_ASTROMECH_ENTITY_TYPE, "C3PO");
-        translationBuilder.add(BattlecraftEntityTypes.BB8_ASTROMECH_ENTITY_TYPE, "BB8");
-        translationBuilder.add(BattlecraftEntityTypes.BB9E_ASTROMECH_ENTITY_TYPE, "BB9E");
+        translationBuilder.add(BattlecraftEntityTypes.ASTROMECH_ENTITY_TYPE, "Astromech");
     }
 }
