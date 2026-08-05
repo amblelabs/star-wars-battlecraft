@@ -1,11 +1,12 @@
 package dev.amble.client.render.models;
 
 import dev.amble.Battlecraft;
-import dev.amble.client.ClientAstromechCache;
-import dev.amble.core.data.Astromech;
+import dev.amble.core.data.astromech.Astromech;
 import dev.amble.core.entities.AstromechEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
+
+import java.util.Optional;
 
 public class AstromechGeoModel extends GeoModel<AstromechEntity> {
     private static final ResourceLocation FALLBACK_MODEL = Battlecraft.id("geo/entity/astromechs/r2d2.geo.json");
@@ -21,10 +22,9 @@ public class AstromechGeoModel extends GeoModel<AstromechEntity> {
 
     @Override
     public ResourceLocation getTextureResource(AstromechEntity entity) {
-        ResourceLocation profileId = entity.getProfileLocation();
-        Astromech config = ClientAstromechCache.get(profileId);
+        Optional<Astromech> optConfig = entity.getAstromechConfig();
 
-        return config != null ? config.textureLocation() : FALLBACK_TEX;
+        return optConfig.isPresent() ? optConfig.get().textureLocation() : FALLBACK_TEX;
     }
 
     @Override

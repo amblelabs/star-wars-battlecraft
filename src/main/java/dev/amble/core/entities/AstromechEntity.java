@@ -1,9 +1,8 @@
 package dev.amble.core.entities;
 
 import dev.amble.Battlecraft;
-import dev.amble.client.ClientAstromechCache;
-import dev.amble.core.data.Astromech;
-import dev.amble.core.data.DynamicAstromechRegistry;
+import dev.amble.core.data.astromech.Astromech;
+import dev.amble.core.data.astromech.DynamicAstromechRegistry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -69,10 +68,6 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable {
 
     public Optional<Astromech> getAstromechConfig() {
         ResourceLocation profileId = this.getProfileLocation();
-
-        if (this.level().isClientSide()) {
-            return Optional.ofNullable(ClientAstromechCache.get(profileId));
-        }
 
         return this.level().registryAccess()
                 .registry(DynamicAstromechRegistry.ASTROMECH_REGISTRY_KEY)

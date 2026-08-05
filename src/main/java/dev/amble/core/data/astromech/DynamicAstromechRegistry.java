@@ -1,4 +1,4 @@
-package dev.amble.core.data;
+package dev.amble.core.data.astromech;
 
 import dev.amble.Battlecraft;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
@@ -10,6 +10,6 @@ public class DynamicAstromechRegistry {
             ResourceKey.createRegistryKey(Battlecraft.id("astromechs"));
 
     public static void init() {
-        DynamicRegistries.register(ASTROMECH_REGISTRY_KEY, Astromech.CODEC);
+        DynamicRegistries.registerSynced(ASTROMECH_REGISTRY_KEY, Astromech.CODEC, DynamicRegistries.SyncOption.SKIP_WHEN_EMPTY);
     }
 }
