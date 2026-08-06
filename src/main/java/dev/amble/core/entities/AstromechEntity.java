@@ -7,7 +7,6 @@ import dev.amble.core.data.astromech.DynamicAstromechRegistry;
 import dev.amble.core.data.tools.AstromechTools;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -23,6 +22,7 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
@@ -32,6 +32,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Optional;
 
+@SuppressWarnings("resource")
 public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHasEmissive {
 
     private static final EntityDataAccessor<String> ASTROMECH_PROFILE_ID =
@@ -107,7 +108,7 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand interactionHand) {
+    protected @NotNull InteractionResult mobInteract(Player player, InteractionHand interactionHand) {
         ItemStack heldItem = player.getItemInHand(interactionHand);
 
         if (!heldItem.isEmpty()) {
@@ -163,7 +164,7 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
     @Override
     public void tick() {
         super.tick();
-        if (this.level() != null && this.level().isClientSide()) {
+        if (this.level().isClientSide()) {
             this.age++;
         }
     }
