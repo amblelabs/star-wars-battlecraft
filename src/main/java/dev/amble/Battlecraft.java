@@ -3,6 +3,7 @@ package dev.amble;
 import dev.amble.core.BattlecraftEntityTypes;
 import dev.amble.core.data.astromech.Astromech;
 import dev.amble.core.data.astromech.DynamicAstromechRegistry;
+import dev.amble.core.data.tools.AstromechActions;
 import dev.amble.core.data.tools.AstromechTools;
 import dev.amble.core.data.tools.DynamicToolRegistry;
 import dev.amble.core.entities.*;
@@ -26,6 +27,7 @@ public class Battlecraft implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		AstromechActions.registerAll();
 		DynamicToolRegistry.init();
 		BattlecraftEntityTypes.init();
 		DynamicAstromechRegistry.init();

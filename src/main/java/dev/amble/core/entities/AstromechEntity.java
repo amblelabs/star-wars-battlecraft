@@ -4,7 +4,10 @@ import dev.amble.Battlecraft;
 import dev.amble.client.util.IHasEmissive;
 import dev.amble.core.data.astromech.Astromech;
 import dev.amble.core.data.astromech.DynamicAstromechRegistry;
+import dev.amble.core.data.tools.AstromechTools;
+import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -108,19 +111,23 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
         ItemStack heldItem = player.getItemInHand(interactionHand);
 
         if (!heldItem.isEmpty()) {
-            boolean isValidTool = getAstromechConfig()
-                    .map(config -> config.tools().contains(heldItem.getItem()))
-                    .orElse(false);
+            Optional<AstromechTools> activeTool = getAstromechConfig().flatMap(config ->
+                    config.tools().stream()
+                            .map(Holder::value)
+                            .filter(tool -> tool.keyItem() == heldItem.getItem())
+                            .findFirst()
+            );
 
-            if (isValidTool) {
+            if (activeTool.isPresent()) {
                 if (!this.level().isClientSide()) {
-                    // tool logic goes here
+                    activeTool.get().executeAction(this);
                 }
                 return InteractionResult.sidedSuccess(this.level().isClientSide());
             }
         }
         return super.mobInteract(player, interactionHand);
     }
+
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
