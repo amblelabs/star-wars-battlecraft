@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class BattlecraftDataGenerator implements DataGeneratorEntrypoint {
@@ -45,10 +46,10 @@ public class BattlecraftDataGenerator implements DataGeneratorEntrypoint {
 	private static void bootstrapAstromechs(BootstrapContext<Astromech> context) {
 		HolderGetter<AstromechTools> toolLookup = context.lookup(DynamicToolRegistry.TOOL_REGISTRY_KEY);
 
-		registerDroid(context, "r2d2", toolLookup, "r2d2_lighter", "r2d2_mining_laser");
-		registerDroid(context, "c3po", toolLookup);
-		registerDroid(context, "bb8", toolLookup, "bb8_scanner");
-		registerDroid(context, "bb9e", toolLookup, "bb9e_gun");
+		registerDroid(context, "r2d2", false, toolLookup, "r2d2_lighter", "r2d2_mining_laser");
+		registerDroid(context, "c3po", true, toolLookup);
+		registerDroid(context, "bb8", false, toolLookup, "bb8_scanner");
+		registerDroid(context, "bb9e", false, toolLookup, "bb9e_gun");
 	}
 
 	private static void registerTool(BootstrapContext<AstromechTools> context, String name, Item item, String animName) {
@@ -56,14 +57,13 @@ public class BattlecraftDataGenerator implements DataGeneratorEntrypoint {
 		context.register(key, new AstromechTools(name, item, Battlecraft.id("animation/entity/astromechs/" + animName + ".animation.json")));
 	}
 
-	private static void registerDroid(BootstrapContext<Astromech> context, String name, HolderGetter<AstromechTools> toolLookup, String... toolNames) {
+	private static void registerDroid(BootstrapContext<Astromech> context, String name, boolean isEmissive, HolderGetter<AstromechTools> toolLookup, String... toolNames) {
 		ResourceKey<Astromech> key = ResourceKey.create(DynamicAstromechRegistry.ASTROMECH_REGISTRY_KEY, Battlecraft.id(name));
 
-		// Explicitly cast from Holder.Reference<AstromechTools> to Holder<AstromechTools>
-		List<Holder<AstromechTools>> tools = java.util.Arrays.stream(toolNames)
+		List<Holder<AstromechTools>> tools = Arrays.stream(toolNames)
 				.map(toolName -> ResourceKey.create(DynamicToolRegistry.TOOL_REGISTRY_KEY, Battlecraft.id(toolName)))
 				.map(toolLookup::getOrThrow)
-				.map(ref -> (Holder<AstromechTools>) ref) // Ensures type safety for the list signature
+				.map(ref -> (Holder<AstromechTools>) ref)
 				.toList();
 
 		context.register(key, new Astromech(
@@ -71,6 +71,7 @@ public class BattlecraftDataGenerator implements DataGeneratorEntrypoint {
 				Battlecraft.id("textures/entity/astromechs/" + name + ".png"),
 				Battlecraft.id("animations/entity/astromechs/" + name + ".animation.json"),
 				0.3d,
+				isEmissive,
 				tools
 		));
 	}

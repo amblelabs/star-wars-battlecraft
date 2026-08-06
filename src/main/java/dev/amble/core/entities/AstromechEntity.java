@@ -1,6 +1,7 @@
 package dev.amble.core.entities;
 
 import dev.amble.Battlecraft;
+import dev.amble.client.util.IHasEmissive;
 import dev.amble.core.data.astromech.Astromech;
 import dev.amble.core.data.astromech.DynamicAstromechRegistry;
 import net.minecraft.nbt.CompoundTag;
@@ -28,7 +29,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Optional;
 
-public class AstromechEntity extends PathfinderMob implements GeoAnimatable {
+public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHasEmissive {
 
     private static final EntityDataAccessor<String> ASTROMECH_PROFILE_ID =
             SynchedEntityData.defineId(AstromechEntity.class, EntityDataSerializers.STRING);
@@ -163,5 +164,12 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable {
     @Override
     public double getTick(Object object) {
         return this.age;
+    }
+
+    @Override
+    public boolean isEmissive() {
+        if (this.getAstromechConfig().isEmpty()) return false;
+        Astromech astromech = this.getAstromechConfig().get();
+        return astromech.hasEmissiveTexture();
     }
 }
