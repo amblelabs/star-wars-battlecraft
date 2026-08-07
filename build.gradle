@@ -35,6 +35,10 @@ dependencies {
 	modImplementation "software.bernie.geckolib:${project.geckolib_version}"
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/battlecraft.accesswidener")
+}
+
 processResources {
 	def version = project.version
 	inputs.property "version", version

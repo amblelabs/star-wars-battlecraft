@@ -1,8 +1,10 @@
 package dev.amble.core.data.tools;
 
+import dev.amble.core.entities.AstromechEntity;
+import dev.amble.core.entities.goals.DroidLighterGoal;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
 
@@ -26,7 +28,7 @@ public class AstromechActions {
         });
 
         AstromechTools.registerAction("lighter", entity -> {
-            entity.level().setBlockAndUpdate(entity.blockPosition().above(), Blocks.FIRE.defaultBlockState());
+            entity.startLighterTask(0, 1.15d);
         });
 
         AstromechTools.registerAction("scanner", entity -> {
