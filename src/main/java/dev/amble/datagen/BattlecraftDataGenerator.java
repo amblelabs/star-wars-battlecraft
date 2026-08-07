@@ -9,6 +9,7 @@ import dev.amble.core.entities.AstromechEntity;
 import dev.amble.datagen.providers.AstromechDataPackProvider;
 import dev.amble.datagen.providers.AstromechToolsDataPackProvider;
 import dev.amble.datagen.providers.BattlecraftLanguageProvider;
+import dev.amble.datagen.providers.BattlecraftModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.Holder;
@@ -30,6 +31,7 @@ public class BattlecraftDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(AstromechToolsDataPackProvider::new);
 		pack.addProvider(BattlecraftLanguageProvider::new);
 		pack.addProvider(AstromechDataPackProvider::new);
+		pack.addProvider(BattlecraftModelProvider::new);
 	}
 
 	@Override
