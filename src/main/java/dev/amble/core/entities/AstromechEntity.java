@@ -49,8 +49,6 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
 
     private int age = 0;
 
-    private DroidLighterGoal lighterGoal;
-
     public AstromechEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
     }
@@ -60,10 +58,6 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
         super.registerGoals();
         this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1.0d, 1));
         this.goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 2.0f));
-    }
-
-    public GoalSelector getGoalSelector() {
-        return this.goalSelector;
     }
 
     @Override
