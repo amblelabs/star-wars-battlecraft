@@ -40,7 +40,7 @@ public class LightsaberItemRenderer implements BuiltinItemRendererRegistry.Dynam
             );
         }
 
-        Vec3 bladeBase = new Vec3(0.0D, 0D, 0.0D);
+        Vec3 bladeBase = Vec3.ZERO;
         Vec3 bladeTip = new Vec3(0.0D, 1.6D, 0.0D);
 
         LaserRenderer.renderLocalLaser(
