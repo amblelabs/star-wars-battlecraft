@@ -5,6 +5,7 @@ import dev.amble.client.util.IHasEmissive;
 import dev.amble.core.data.astromech.Astromech;
 import dev.amble.core.data.astromech.DynamicAstromechRegistry;
 import dev.amble.core.data.tools.AstromechTools;
+import dev.amble.core.entities.goals.DroidAttackGoal;
 import dev.amble.core.entities.goals.DroidLighterGoal;
 import dev.amble.core.entities.goals.DynamicLifecycleWrapper;
 import dev.amble.core.entities.goals.IDynamicLifecycleGoal;
@@ -198,16 +199,6 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
         }
     }
 
-    public void startLighterTask(int priority, double speed) {
-        DroidLighterGoal rawGoal = new DroidLighterGoal(this, speed);
-
-        this.goalSelector.addGoal(priority, new DynamicLifecycleWrapper(
-                rawGoal,
-                rawGoal::shouldBeRemoved,
-                () -> this.setCharging(false)
-        ));
-    }
-
     @Override
     public double getTick(Object object) {
         return this.age;
@@ -218,5 +209,25 @@ public class AstromechEntity extends PathfinderMob implements GeoAnimatable, IHa
         if (this.getAstromechConfig().isEmpty()) return false;
         Astromech astromech = this.getAstromechConfig().get();
         return astromech.hasEmissiveTexture();
+    }
+
+    public void startTargetingEntityTask(int priority, double speed) {
+        DroidAttackGoal rawGoal = new DroidAttackGoal(this, speed, 4, 20, 64);
+
+        this.goalSelector.addGoal(priority, new DynamicLifecycleWrapper(
+                rawGoal,
+                rawGoal::shouldBeRemoved,
+                () -> {}
+        ));
+    }
+
+    public void startLighterTask(int priority, double speed) {
+        DroidLighterGoal rawGoal = new DroidLighterGoal(this, speed);
+
+        this.goalSelector.addGoal(priority, new DynamicLifecycleWrapper(
+                rawGoal,
+                rawGoal::shouldBeRemoved,
+                () -> this.setCharging(false)
+        ));
     }
 }

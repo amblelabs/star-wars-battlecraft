@@ -35,6 +35,7 @@ public class AstromechActions {
         });
 
         AstromechTools.registerAction("gun", entity -> {
+            entity.startTargetingEntityTask(0, 1.15d);
         });
     }
 }
