@@ -15,7 +15,7 @@ public class BattlecraftEntityTypes {
             EntityType.Builder.of(AstromechEntity::new, MobCategory.MISC));
 
     public static EntityType<LaserProjectileEntity> LASER_PROJECTILE_ENTITY_TYPE = register("laser_entity",
-            EntityType.Builder.of(LaserProjectileEntity::new, MobCategory.MISC));
+            EntityType.Builder.<LaserProjectileEntity>of(LaserProjectileEntity::new, MobCategory.MISC).fireImmune().sized(0.25f, 0.25f));
 
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(BuiltInRegistries.ENTITY_TYPE.key(), Battlecraft.id(name));

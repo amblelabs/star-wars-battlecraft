@@ -2,7 +2,6 @@ package dev.amble.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.amble.Battlecraft;
-import net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;

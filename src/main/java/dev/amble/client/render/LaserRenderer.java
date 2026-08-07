@@ -1,5 +1,6 @@
 package dev.amble.client.render;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -10,9 +11,7 @@ import org.joml.Matrix4f;
 
 public class LaserRenderer {
 
-    public static void renderLaser(PoseStack matrices, MultiBufferSource buffers, float tickDelta,
-                                   Vec3 start, Vec3 end, float radius,
-                                   float r, float g, float b, float alpha) {
+    public static void renderLaser(PoseStack matrices, MultiBufferSource buffers, float tickDelta, Vec3 start, Vec3 end, float radius, float r, float g, float b, float alpha) {
 
         Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 
@@ -28,20 +27,19 @@ public class LaserRenderer {
 
         Matrix4f modelMatrix = matrices.last().pose();
 
-        // 1. Outer Box (Translucent / Glowing Green Aura)
-        VertexConsumer outerBuffer = buffers.getBuffer(RenderType.lightning());
-        drawStretchedBox(modelMatrix, outerBuffer, direction, radius, r, g, b, alpha * 0.4f);
-
-        // 2. Inner Box (Opaque Glowing White Core)
+        RenderSystem.disableCull();
         float innerRadius = radius * 0.35f;
         VertexConsumer innerBuffer = buffers.getBuffer(RenderType.lightning());
-        drawStretchedBox(modelMatrix, innerBuffer, direction, innerRadius, 1.0f, 1.0f, 1.0f, 1.0f);
+        drawStretchedBox(modelMatrix, innerBuffer, direction.multiply(0.9, 0.9,0.9), innerRadius, 1.0f, 1.0f, 1.0f, 1.0f);
+
+        VertexConsumer outerBuffer = buffers.getBuffer(RenderType.lightning());
+        drawStretchedBox(modelMatrix, outerBuffer, direction, radius, r, g, b, alpha * 0.4f);
+        RenderSystem.enableCull();
 
         matrices.popPose();
     }
 
-    private static void drawStretchedBox(Matrix4f matrix, VertexConsumer buffer, Vec3 direction,
-                                         float radius, float r, float g, float b, float a) {
+    private static void drawStretchedBox(Matrix4f matrix, VertexConsumer buffer, Vec3 direction, float radius, float r, float g, float b, float a) {
         Vec3 dirNorm = direction.normalize();
 
         // Compute an orthogonal basis (U, V) perpendicular to the direction vector
@@ -64,7 +62,6 @@ public class LaserRenderer {
         Vec3 c5 = c1.add(direction);
         Vec3 c6 = c2.add(direction);
         Vec3 c7 = c3.add(direction);
-
         // Normals
         Vec3 nNegV = v.reverse();
         Vec3 nPosU = u;
@@ -82,52 +79,39 @@ public class LaserRenderer {
         drawQuad(matrix, buffer, c4, c5, c6, c7, nPosDir, r, g, b, a); // Top Cap (End)
     }
 
-    private static void drawQuad(Matrix4f matrix, VertexConsumer buffer,
-                                 Vec3 v1, Vec3 v2, Vec3 v3, Vec3 v4,
-                                 Vec3 normal, float r, float g, float b, float a) {
+    private static void drawQuad(Matrix4f matrix, VertexConsumer buffer, Vec3 v1, Vec3 v2, Vec3 v3, Vec3 v4, Vec3 normal, float r, float g, float b, float a) {
         int fullLight = 15728880;
         float nx = (float) normal.x;
         float ny = (float) normal.y;
         float nz = (float) normal.z;
-
         addVertex(matrix, buffer, v1, r, g, b, a, 0.0f, 0.0f, fullLight, nx, ny, nz);
         addVertex(matrix, buffer, v2, r, g, b, a, 1.0f, 0.0f, fullLight, nx, ny, nz);
         addVertex(matrix, buffer, v3, r, g, b, a, 1.0f, 1.0f, fullLight, nx, ny, nz);
         addVertex(matrix, buffer, v4, r, g, b, a, 0.0f, 1.0f, fullLight, nx, ny, nz);
     }
 
-    private static void addVertex(Matrix4f matrix, VertexConsumer buffer, Vec3 pos,
-                                  float r, float g, float b, float a,
-                                  float u, float v, int light,
-                                  float nx, float ny, float nz) {
-        buffer.addVertex(matrix, (float) pos.x, (float) pos.y, (float) pos.z)
-                .setColor(r, g, b, a)
-                .setUv(u, v)
-                .setLight(light)
-                .setNormal(nx, ny, nz);
+    private static void addVertex(Matrix4f matrix, VertexConsumer buffer, Vec3 pos, float r, float g, float b, float a, float u, float v, int light, float nx, float ny, float nz) {
+        buffer.addVertex(matrix, (float) pos.x, (float) pos.y, (float) pos.z).setColor(r, g, b, a).setUv(u, v).setLight(light).setNormal(nx, ny, nz);
     }
 
-    public static void renderLocalLaser(PoseStack matrices, MultiBufferSource buffers,
-                                        Vec3 start, Vec3 end, float radius,
-                                        float r, float g, float b, float alpha) {
+    public static void renderLocalLaser(PoseStack matrices, MultiBufferSource buffers, Vec3 start, Vec3 end, float radius, float r, float g, float b, float alpha) {
         matrices.pushPose();
         matrices.translate(start.x, start.y, start.z);
-
         Vec3 direction = end.subtract(start);
         float length = (float) direction.length();
         if (length < 0.01f) {
             matrices.popPose();
             return;
         }
-
         Matrix4f modelMatrix = matrices.last().pose();
 
-        VertexConsumer outerBuffer = buffers.getBuffer(RenderType.lightning());
-        drawStretchedBox(modelMatrix, outerBuffer, direction, radius, r, g, b, alpha * 0.4f);
-
+        RenderSystem.disableCull();
         float innerRadius = radius * 0.35f;
-        VertexConsumer innerBuffer = buffers.getBuffer(RenderType.lightning());
-        drawStretchedBox(modelMatrix, innerBuffer, direction, innerRadius, 1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer innerBuffer = buffers.getBuffer(RenderType.gui());
+        drawStretchedBox(modelMatrix, innerBuffer, direction.multiply(0.9,0.9,0.9), innerRadius, 1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer outerBuffer = buffers.getBuffer(RenderType.lightning());
+        drawStretchedBox(modelMatrix, outerBuffer, direction, radius, r, g, b, alpha * 0.9F);
+        RenderSystem.enableCull();
 
         matrices.popPose();
     }
